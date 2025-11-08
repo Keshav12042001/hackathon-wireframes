@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Great Learning Hackathon – Interactive Wireframes</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#ffffff;
+      --muted:#64748b; /* slate-500 */
+      --text:#0f172a;
+      --primary:#111827; /* gray-900 */
+      --accent:#2563eb; /* blue-600 */
+      --accent-2:#22c55e; /* green-500 */
+      --warn:#f59e0b; /* amber-500 */
+      --danger:#ef4444; /* red-500 */
+      --ring: rgba(37,99,235,.25);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial; color:var(--text); background:#f6f7fb}
+    .container{max-width:1200px; margin:24px auto; padding:0 16px}
+    .app-header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .brand-logo{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),#8b5cf6); box-shadow:0 6px 18px rgba(37,99,235,.35)}
+    .brand h1{font-size:18px; margin:0}
+    .tabs{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0}
+    .tab{padding:10px 14px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; cursor:pointer; font-size:14px}
+    .tab.active{background:var(--primary); color:#fff; border-color:var(--primary)}
+
+    .grid{display:grid; gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+    .card{background:var(--card); border:1px solid #e5e7eb; border-radius:var(--radius); padding:16px; box-shadow:0 6px 18px rgba(0,0,0,.04)}
+    .card h3{margin:0 0 8px 0; font-size:16px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; font-size:12px}
+    .btn{display:inline-flex; align-items:center; gap:8px; border:1px solid #e5e7eb; background:#fff; padding:10px 14px; border-radius:10px; cursor:pointer}
+    .btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+    .btn.ghost{background:#fff}
+    .btn.warn{background:var(--warn); color:#111}
+    .btn.danger{background:var(--danger); color:#fff; border-color:var(--danger)}
+    .btn:focus{outline:2px solid var(--ring)}
+    .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .field{display:grid; gap:6px; margin-bottom:12px}
+    .field label{font-size:12px; color:var(--muted)}
+    .input{padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb; outline:none}
+    .input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--ring)}
+    .table{width:100%; border-collapse:separate; border-spacing:0 8px}
+    .table th{font-size:12px; text-align:left; color:var(--muted)}
+    .table td{background:#fff; border:1px solid #eef0f3; padding:12px; border-left:none; border-right:none}
+    .table tr{box-shadow:0 4px 12px rgba(0,0,0,.03)}
+    .kpi{font-weight:700}
+    .progress{height:8px; background:#eef2f7; border-radius:999px; overflow:hidden}
+    .progress > span{display:block; height:100%; background:linear-gradient(90deg,var(--accent),#60a5fa)}
+    .tag{display:inline-flex; padding:4px 8px; font-size:12px; background:#f1f5f9; color:#0f172a; border-radius:999px; border:1px solid #e2e8f0}
+    .divider{height:1px; background:#e5e7eb; margin:12px 0}
+    .accordion .item{border:1px solid #e5e7eb; border-radius:12px; margin-bottom:8px; overflow:hidden}
+    .accordion .head{padding:12px 14px; background:#fff; display:flex; justify-content:space-between; cursor:pointer}
+    .accordion .body{padding:12px 14px; background:#fbfdff; display:none}
+    .badge{padding:4px 10px; background:#ecfeff; border:1px solid #67e8f9; border-radius:999px; font-size:12px}
+    .right{margin-left:auto}
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(15,23,42,.55)}
+    .modal .panel{width:min(680px,90vw); background:#fff; border-radius:16px; padding:16px; box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .sticky-actions{position:sticky; bottom:0; background:linear-gradient(#fff, #fff); padding-top:10px}
+    .helper{font-size:12px; color:var(--muted)}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <h1>Great Learning – Online Hackathon</h1>
+          <div class="muted" style="font-size:12px">Interactive Wireframes · MVP</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="pill">Deadline: <strong class="mono">Nov 10, 7:00 PM IST</strong></span>
+        <span class="pill">Teams: <strong class="mono">100</strong></span>
+        <span class="pill">Timezone: <strong class="mono">IST</strong></span>
+      </div>
+    </header>
+
+    <!-- Top-level Nav for the three wireframes -->
+    <nav class="tabs" role="tablist" aria-label="Wireframe Sections">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="participant">7.1 Participant – Event Home</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="judge">7.2 Judge – Scoring Queue</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="organizer">7.3 Organizer – Console</button>
+    </nav>
+
+    <!-- Participant – Event Home -->
+    <section id="participant" class="tab-panel">
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Hero</h3>
+          <div class="muted">Title, dates, countdown, primary CTAs</div>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn primary" onclick="toast('Team created (mock)')">Create Team</button>
+            <button class="btn" onclick="copyInvite()">Copy Invite Link</button>
+            <button class="btn ghost" onclick="toggleLock()"><span id="lockLabel">Lock Team</span></button>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <span class="badge">Countdown</span>
+            <span class="mono" id="countdown">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Announcements</h3>
+          <div class="muted">Pinned & latest updates</div>
+          <div class="divider"></div>
+          <div id="announcements"></div>
+          <div class="sticky-actions">
+            <button class="btn" onclick="addAnnouncement()">Simulate New Announcement</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Submission Status</h3>
+          <div class="muted">Draft → Final</div>
+          <div class="divider"></div>
+          <div class="field">
+            <label>Repo URL</label>
+            <input class="input" id="repo" placeholder="https://github.com/team/repo" />
+          </div>
+          <div class="field">
+            <label>Demo URL</label>
+            <input class="input" id="demo" placeholder="https://team.app/demo" />
+          </div>
+          <div class="field">
+            <label>Deck Upload (PDF)</label>
+            <input type="file" class="input" id="deck" accept="application/pdf" />
+          </div>
+          <div class="field">
+            <label>Video URL (optional)</label>
+            <input class="input" id="video" placeholder="https://youtu.be/..." />
+          </div>
+          <div class="helper">Required: repo, demo, deck</div>
+          <div class="row">
+            <button class="btn" onclick="saveDraft()">Save Draft</button>
+            <button class="btn primary" id="finalBtn" onclick="submitFinal()" disabled>Submit Final</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Problems</h3>
+          <div class="muted">Click to expand</div>
+          <div class="divider"></div>
+          <div class="accordion" id="problems">
+            <!-- populated by JS -->
+          </div>
+        </div>
+        <div class="card">
+          <h3>My Team</h3>
+          <div class="muted">Members, invite, lock</div>
+          <div class="divider"></div>
+          <div id="teamList" class="row"></div>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn" onclick="addMember()">Add Member</button>
+            <span class="tag">Team size: <span id="teamSize">1</span>/5</span>
+            <span class="right tag" id="lockState">Unlocked</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Judge – Scoring Queue -->
+    <section id="judge" class="tab-panel" hidden>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>My Assignments</h3>
+          <table class="table" id="assignments">
+            <thead>
+              <tr><th>Team</th><th>Problem</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody><!-- JS rows --></tbody>
+          </table>
+        </div>
+        <div class="card" id="scorePanel">
+          <h3>Scoring</h3>
+          <div class="muted">Select a team from the queue</div>
+          <div id="scoreInner" hidden>
+            <div class="divider"></div>
+            <div class="row"><span class="tag">Team:</span><strong id="sTeam"></strong></div>
+            <div class="row"><span class="tag">Repo:</span><a id="sRepo" href="#" target="_blank" class="mono"></a></div>
+            <div class="row"><span class="tag">Demo:</span><a id="sDemo" href="#" target="_blank" class="mono"></a></div>
+            <div class="divider"></div>
+            <div id="rubric"></div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="tag">Total: <strong id="totalScore">0</strong> / 40</div>
+              <div class="progress" style="flex:1; max-width:260px"><span id="pbar" style="width:0%"></span></div>
+            </div>
+            <div class="field">
+              <label>Notes</label>
+              <textarea class="input" id="sNotes" rows="3" placeholder="Strengths, gaps, feedback..."></textarea>
+            </div>
+            <div class="row">
+              <button class="btn" onclick="saveScoreDraft()">Save Draft</button>
+              <button class="btn primary" onclick="submitScore()">Submit Score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizer – Console -->
+    <section id="organizer" class="tab-panel" hidden>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Event Setup</h3>
+          <div class="field"><label>Title</label><input class="input" value="Great Learning Hackathon"/></div>
+          <div class="grid grid-2">
+            <div class="field"><label>Start</label><input class="input" type="datetime-local"/></div>
+            <div class="field"><label>Deadline</label><input class="input" type="datetime-local"/></div>
+          </div>
+          <div class="field"><label>Team Size (min–max)</label><div class="row"><input class="input" style="width:80px" value="2"/>–<input class="input" style="width:80px" value="5"/></div></div>
+          <div class="row">
+            <button class="btn" onclick="toast('Saved (mock)')">Save</button>
+            <button class="btn ghost" onclick="openModal('contentModal')">Edit Rules / Problems / FAQ</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Judging</h3>
+          <div class="row"><span class="tag">Rubric: Default (4 criteria)</span><button class="btn ghost" onclick="openModal('rubricModal')">Edit Rubric</button></div>
+          <div class="divider"></div>
+          <div class="row"><button class="btn" onclick="assignJudges()">Assign Judges (Random)</button><button class="btn ghost" onclick="toast('Imported CSV (mock)')">Import CSV</button></div>
+          <div class="divider"></div>
+          <div class="field"><label>Progress</label><div class="progress"><span id="judgeProg" style="width:28%"></span></div><div class="helper">Scoring completion: <span id="judgeProgTxt">28%</span></div></div>
+        </div>
+
+        <div class="card">
+          <h3>Announcements</h3>
+          <div class="field"><label>Message</label><textarea class="input" id="broadcast" rows="3" placeholder="Write an announcement..."></textarea></div>
+          <div class="row"><label class="row"><input type="checkbox" id="emailChk"/> Email participants</label><button class="btn primary" onclick="sendBroadcast()">Send</button></div>
+          <div class="divider"></div>
+          <div id="sentAnn"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3>Participants</h3>
+          <table class="table" id="participants">
+            <thead><tr><th>User</th><th>Team</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Leaderboard (preview)</h3>
+          <table class="table" id="leaderboard">
+            <thead><tr><th>Rank</th><th>Team</th><th>Total</th><th>Breakdown</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row"><button class="btn" onclick="toast('CSV downloaded (mock)')">Download CSV</button><button class="btn primary" onclick="toast('Winners published (mock)')">Publish Winners</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Content Modal -->
+  <div class="modal" id="contentModal" aria-hidden="true" role="dialog" aria-label="Edit Content">
+    <div class="panel">
+      <h3>Rules / Problems / FAQ</h3>
+      <div class="grid grid-3">
+        <div class="field"><label>Rules (Markdown)</label><textarea class="input" rows="8">• Teams of 2–5\n• Submit repo, demo, deck\n• Honor code applies</textarea></div>
+        <div class="field"><label>Problem #1</label><textarea class="input" rows="8">Real-time Mentor Matching</textarea></div>
+        <div class="field"><label>Problem #2</label><textarea class="input" rows="8">Adaptive Learning Paths</textarea></div>
+      </div>
+      <div class="row right"><button class="btn" onclick="closeModal('contentModal')">Close</button><button class="btn primary" onclick="toast('Content saved (mock)')">Save</button></div>
+    </div>
+  </div>
+
+  <!-- Rubric Modal -->
+  <div class="modal" id="rubricModal" aria-hidden="true" role="dialog" aria-label="Edit Rubric">
+    <div class="panel">
+      <h3>Rubric</h3>
+      <div id="rubricEditor" class="grid"></div>
+      <div class="row right"><button class="btn" onclick="closeModal('rubricModal')">Close</button><button class="btn primary" onclick="saveRubric()">Save Rubric</button></div>
+    </div>
+  </div>
+
+  <script>
+    // --- Global helpers ---
+    const $ = (q,scope=document)=>scope.querySelector(q);
+    const $$ = (q,scope=document)=>Array.from(scope.querySelectorAll(q));
+    function toast(msg){
+      const t=document.createElement('div');
+      t.textContent=msg; t.style.position='fixed'; t.style.bottom='16px'; t.style.left='50%'; t.style.transform='translateX(-50%)'; t.style.background='rgba(15,23,42,.95)'; t.style.color='#fff'; t.style.padding='10px 14px'; t.style.borderRadius='10px'; t.style.boxShadow='0 8px 24px rgba(0,0,0,.25)'; t.style.zIndex=9999; document.body.appendChild(t); setTimeout(()=>t.remove(),1800);
+    }
+
+    // --- Tabs ---
+    $$('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+      $$('.tab').forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false')});
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      $$('.tab-panel').forEach(p=>p.hidden=true);
+      const id=btn.dataset.tab; $('#'+id).hidden=false;
+    }))
+
+    // --- Participant: countdown, announcements, problems, team, submission ---
+    const announceData=[
+      {id:1, title:'Kickoff recording posted', time:'Today 09:00', pinned:true},
+      {id:2, title:'Submission schema updated — video optional', time:'Today 08:10', pinned:false}
+    ];
+    const problems=[
+      {id:1, title:'Real-time Mentor Matching', body:'Build a service to match learners and mentors in <2s using skills + availability.'},
+      {id:2, title:'Adaptive Learning Paths', body:'Create dynamic paths based on quiz signals and time-to-mastery.'}
+    ];
+    const team=['You'];
+    let teamLocked=false;
+
+    function tick(){
+      // Mock 42:18:05 style countdown
+      const el=$('#countdown');
+      if(!el._t){el._t=42*3600+18*60+5}
+      el._t=Math.max(0,el._t-1); const h=String(Math.floor(el._t/3600)).padStart(2,'0'); const m=String(Math.floor((el._t%3600)/60)).padStart(2,'0'); const s=String(el._t%60).padStart(2,'0');
+      el.textContent=`${h}:${m}:${s}`;
+    }
+    setInterval(tick,1000); tick();
+
+    function renderAnnouncements(){
+      const root=$('#announcements'); root.innerHTML='';
+      announceData.forEach(a=>{
+        const item=document.createElement('div');
+        item.className='row'; item.style.justifyContent='space-between'; item.style.margin='8px 0';
+        item.innerHTML=`<div>${a.pinned?'<span class="badge" style="margin-right:8px">Pinned</span>':''}<strong>${a.title}</strong><div class="helper">${a.time}</div></div>`;
+        root.appendChild(item);
+      })
+    }
+    function addAnnouncement(){
+      announceData.unshift({id:Date.now(), title:'Mentor AMA starts in 30 mins', time:'Just now', pinned:false});
+      renderAnnouncements(); toast('New announcement received');
+    }
+
+    function renderProblems(){
+      const root=$('#problems'); root.innerHTML='';
+      problems.forEach(p=>{
+        const wrap=document.createElement('div'); wrap.className='item';
+        const head=document.createElement('div'); head.className='head'; head.innerHTML=`<div><strong>${p.title}</strong></div><div>▶</div>`;
+        const body=document.createElement('div'); body.className='body'; body.textContent=p.body;
+        head.addEventListener('click',()=>{const open=body.style.display==='block'; body.style.display=open?'none':'block'; head.querySelector('div:last-child').textContent=open?'▶':'▼';});
+        wrap.appendChild(head); wrap.appendChild(body); root.appendChild(wrap);
+      })
+    }
+
+    function renderTeam(){
+      const root=$('#teamList'); root.innerHTML='';
+      team.forEach((m,i)=>{
+        const chip=document.createElement('span'); chip.className='tag'; chip.textContent=m; root.appendChild(chip);
+      })
+      $('#teamSize').textContent=team.length;
+      $('#lockState').textContent=teamLocked?'Locked':'Unlocked';
+      $('#lockLabel').textContent=teamLocked?'Unlock Team':'Lock Team';
+    }
+    function addMember(){
+      if(teamLocked) return toast('Team is locked');
+      if(team.length>=5) return toast('Max 5 members');
+      const name='Member '+(team.length);
+      team.push(name); renderTeam();
+    }
+    function copyInvite(){ navigator.clipboard.writeText('https://glhackathon.app/invite/GL-INV-3K9Q'); toast('Invite link copied'); }
+    function toggleLock(){ teamLocked=!teamLocked; renderTeam(); toast(teamLocked?'Team locked':'Team unlocked'); }
+
+    // Submission validation
+    function validateSubmission(){
+      const ok = $('#repo').value && $('#demo').value && $('#deck').files.length>0 && !$('#finalBtn').dataset.finalized;
+      $('#finalBtn').disabled = !ok;
+    }
+    ['repo','demo','deck','video'].forEach(id=>{ $('#'+id).addEventListener(id==='deck'?'change':'input', validateSubmission) });
+    function saveDraft(){ toast('Draft saved (mock)'); }
+    function submitFinal(){
+      $('#finalBtn').dataset.finalized=true; $('#finalBtn').disabled=true; toast('Final submitted (mock)');
+    }
+
+    renderAnnouncements(); renderProblems(); renderTeam(); validateSubmission();
+
+    // --- Judge: assignments and scoring ---
+    const assignments=[
+      {id:'alpha', team:'Team Alpha', problem:'Adaptive Learning Paths', status:'Not Started', repo:'https://github.com/alpha/repo', demo:'https://alpha.site/demo'},
+      {id:'beta', team:'Team Beta', problem:'Mentor Matching', status:'In Progress', repo:'https://github.com/beta/repo', demo:'https://beta.site/demo'},
+      {id:'gamma', team:'Team Gamma', problem:'Mentor Matching', status:'Not Started', repo:'https://github.com/gamma/repo', demo:'https://gamma.site/demo'}
+    ];
+    const rubricBase=[
+      {id:'innovation', label:'Innovation', max:10, weight:.30},
+      {id:'impact', label:'Impact', max:10, weight:.25},
+      {id:'technical', label:'Technical', max:10, weight:.30},
+      {id:'presentation', label:'Presentation', max:10, weight:.15}
+    ];
+    let currentTeam=null; let scores={};
+
+    function renderAssignments(){
+      const tb = $('#assignments tbody'); tb.innerHTML='';
+      assignments.forEach(a=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${a.team}</td><td>${a.problem}</td><td><span class="tag">${a.status}</span></td><td><button class="btn" data-id="${a.id}">Open</button></td>`;
+        tr.querySelector('button').addEventListener('click',()=>openScoring(a));
+        tb.appendChild(tr);
+      })
+    }
+    function openScoring(a){
+      currentTeam=a; scores={}; $('#scoreInner').hidden=false;
+      $('#sTeam').textContent=a.team; $('#sRepo').textContent=a.repo; $('#sRepo').href=a.repo; $('#sDemo').textContent=a.demo; $('#sDemo').href=a.demo;
+      const rb=$('#rubric'); rb.innerHTML='';
+      rubricBase.forEach(r=>{
+        const row=document.createElement('div'); row.className='row'; row.style.alignItems='center'; row.style.gap='12px'; row.style.margin='8px 0';
+        row.innerHTML=`<div style="width:140px">${r.label} <span class="helper">/ ${r.max}</span></div>
+          <input type="range" min="0" max="${r.max}" value="0" style="flex:1" />
+          <output class="tag">0</output>`;
+        const input=row.querySelector('input'); const out=row.querySelector('output');
+        input.addEventListener('input',()=>{ out.textContent=input.value; scores[r.id]=Number(input.value); recalcTotal(); });
+        rb.appendChild(row);
+      })
+      recalcTotal();
+    }
+    function recalcTotal(){
+      const total = rubricBase.reduce((acc,r)=>acc+(scores[r.id]||0),0);
+      $('#totalScore').textContent=total;
+      $('#pbar').style.width=(total/40*100)+'%';
+    }
+    function saveScoreDraft(){ toast('Score draft saved (mock)'); }
+    function submitScore(){ if(!currentTeam) return; toast('Score submitted for '+currentTeam.team); }
+
+    renderAssignments();
+
+    // --- Organizer: participants, leaderboard, rubric editor, broadcasts ---
+    const participants=[
+      {user:'Aisha', team:'Alpha', status:'Active'},
+      {user:'Bharat', team:'Beta', status:'Active'},
+      {user:'Chetan', team:'Gamma', status:'Inactive'}
+    ];
+    function renderParticipants(){
+      const tb=$('#participants tbody'); tb.innerHTML='';
+      participants.forEach(p=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${p.user}</td><td>${p.team}</td><td><span class="tag">${p.status}</span></td><td><button class="btn danger">Remove</button></td>`;
+        tr.querySelector('button').addEventListener('click',()=>{toast('Removed '+p.user+' (mock)')});
+        tb.appendChild(tr);
+      })
+    }
+    function renderLeaderboard(){
+      const rows=[
+        {rank:1, team:'Alpha', total:36, br:'Inn 8 · Imp 9 · Tech 10 · Pres 9'},
+        {rank:2, team:'Beta', total:34, br:'Inn 9 · Imp 8 · Tech 9 · Pres 8'},
+        {rank:3, team:'Gamma', total:31, br:'Inn 7 · Imp 8 · Tech 8 · Pres 8'}
+      ];
+      const tb=$('#leaderboard tbody'); tb.innerHTML='';
+      rows.forEach(r=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${r.rank}</td><td>${r.team}</td><td class="kpi">${r.total}</td><td class="mono">${r.br}</td>`;
+        tb.appendChild(tr);
+      })
+    }
+    function assignJudges(){ toast('Judges assigned randomly (mock)'); let pct=Math.min(100, Math.floor(Math.random()*30)+30); $('#judgeProg').style.width=pct+'%'; $('#judgeProgTxt').textContent=pct+'%'; }
+    function sendBroadcast(){ const txt=$('#broadcast').value.trim(); if(!txt) return toast('Write a message'); const email=$('#emailChk').checked? ' + Email' : ''; const li=document.createElement('div'); li.className='helper'; li.textContent='Sent: '+txt+email; $('#sentAnn').prepend(li); $('#broadcast').value=''; toast('Announcement sent'); }
+
+    function openModal(id){ const m=$('#'+id); m.style.display='flex'; m.setAttribute('aria-hidden','false'); }
+    function closeModal(id){ const m=$('#'+id); m.style.display='none'; m.setAttribute('aria-hidden','true'); }
+
+    function renderRubricEditor(){
+      const root=$('#rubricEditor'); root.innerHTML='';
+      rubricBase.forEach((r,i)=>{
+        const row=document.createElement('div'); row.className='row'; row.style.margin='6px 0';
+        row.innerHTML=`<span class="tag" style="width:140px">${r.label}</span>
+          <label class="row">Max <input class="input" style="width:80px" value="${r.max}"/></label>
+          <label class="row">Weight <input class="input" style="width:80px" value="${r.weight}"/></label>`;
+        root.appendChild(row);
+      })
+    }
+    function saveRubric(){ toast('Rubric saved (mock)'); closeModal('rubricModal'); }
+
+    renderParticipants(); renderLeaderboard(); renderRubricEditor();
+  </script>
+</body>
+</html>
